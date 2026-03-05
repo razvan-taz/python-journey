@@ -2,7 +2,7 @@ def main():
     tasks = []  
 
     while True:
-        print("\n=== Task Tracker ===")
+        print("=== Task Tracker ===")
         print("1) Add task")
         print("2) List tasks")
         print("3) Mark task as done")
