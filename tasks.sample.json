@@ -1,0 +1,5 @@
+[
+  {"title": "Example: Learn Python basics", "done": true},
+  {"title": "Example: Build CLI task tracker", "done": true},
+  {"title": "Example: Add JSON save/load", "done": false}
+]
