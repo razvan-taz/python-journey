@@ -1,0 +1,94 @@
+def add_task(tasks):
+    title = input("Task title: ").strip()
+    if title == "":
+        print("Task title cannot be empty.")
+        return
+    tasks.append({"title": title, "done": False})
+    print("Task added.")
+
+
+def list_tasks(tasks):
+    if not tasks:
+        print("No tasks yet.")
+        return
+
+    for i, task in enumerate(tasks, start=1):
+        status = "✅" if task["done"] else "⬜"
+        print(f"{i}. {status} {task['title']}")
+
+
+def mark_done(tasks):
+    if not tasks:
+        print("No tasks to mark as done.")
+        return
+
+    task_number_str = input("Task number to mark as done: ").strip()
+
+    if not task_number_str.isdigit():
+        print("Please enter a valid number.")
+        return
+
+    task_number = int(task_number_str)
+    if task_number < 1 or task_number > len(tasks):
+        print("Task number out of range.")
+        return
+
+    tasks[task_number - 1]["done"] = True
+    print("Task marked as done.")
+
+
+def delete_task(tasks):
+    if not tasks:
+        print("No tasks to delete.")
+        return
+
+    task_number_str = input("Task number to delete: ").strip()
+
+    if not task_number_str.isdigit():
+        print("Please enter a valid number.")
+        return
+
+    task_number = int(task_number_str)
+    if task_number < 1 or task_number > len(tasks):
+        print("Task number out of range.")
+        return
+
+    confirm = input("Are you sure? (y/n): ").strip().lower()
+    if confirm != "y":
+        print("Delete cancelled.")
+        return
+
+    deleted = tasks.pop(task_number - 1)
+    print(f"Deleted: {deleted['title']}")
+
+
+def main():
+    tasks = []
+
+    while True:
+        print("\n=== Task Tracker ===")
+        print("1) Add task")
+        print("2) List tasks")
+        print("3) Mark task as done")
+        print("4) Delete task")
+        print("0) Exit (or q)")
+
+        choice = input("Choose an option: ").strip().lower()
+
+        if choice == "1":
+            add_task(tasks)
+        elif choice == "2":
+            list_tasks(tasks)
+        elif choice == "3":
+            mark_done(tasks)
+        elif choice == "4":
+            delete_task(tasks)
+        elif choice in ("0", "q"):
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter 0–4.")
+
+
+if __name__ == "__main__":
+    main()
