@@ -1,0 +1,7 @@
+test.py
+scratch.py
+*.scratch
+*.tmp
+
+__pycache__/
+*.pyc
