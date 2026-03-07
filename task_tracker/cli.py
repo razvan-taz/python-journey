@@ -24,42 +24,56 @@ def list_tasks(tasks):
         print(f"{i}. {status} {task['title']}")
 
 
-def mark_done(tasks, file_path):
-    """Mark one task as done by its 1-based number."""
+def choose_task_index(tasks, prompt):
+    """
+    Ask the user for a 1-based task number.
+    Returns (index, error_code) where:
+      - index is 0-based int when valid, otherwise None
+      - error_code is None when valid, otherwise one of:
+        "empty", "not_number", "out_of_range"
+    """
     if not tasks:
+        return None, "empty"
+
+    raw = input(prompt).strip()
+    if not raw.isdigit():
+        return None, "not_number"
+
+    number = int(raw)
+    if number < 1 or number > len(tasks):
+        return None, "out_of_range"
+
+    return number - 1, None
+
+
+def mark_done(tasks, file_path):
+    idx, error = choose_task_index(tasks, "Task number to mark as done: ")
+
+    if error == "empty":
         print("No tasks to mark as done.")
         return
-
-    task_number_str = input("Task number to mark as done: ").strip()
-
-    if not task_number_str.isdigit():
+    if error == "not_number":
         print("Please enter a valid number.")
         return
-
-    task_number = int(task_number_str)
-    if task_number < 1 or task_number > len(tasks):
+    if error == "out_of_range":
         print("Task number out of range.")
         return
 
-    tasks[task_number - 1]["done"] = True
+    tasks[idx]["done"] = True
     save_tasks(tasks, file_path)
     print("Task marked as done.")
 
 
 def delete_task(tasks, file_path):
-    """Delete one task by its 1-based number (with confirmation)."""
-    if not tasks:
+    idx, error = choose_task_index(tasks, "Task number to delete: ")
+
+    if error == "empty":
         print("No tasks to delete.")
         return
-
-    task_number_str = input("Task number to delete: ").strip()
-
-    if not task_number_str.isdigit():
+    if error == "not_number":
         print("Please enter a valid number.")
         return
-
-    task_number = int(task_number_str)
-    if task_number < 1 or task_number > len(tasks):
+    if error == "out_of_range":
         print("Task number out of range.")
         return
 
@@ -68,7 +82,7 @@ def delete_task(tasks, file_path):
         print("Delete cancelled.")
         return
 
-    deleted = tasks.pop(task_number - 1)
+    deleted = tasks.pop(idx)
     save_tasks(tasks, file_path)
     print(f"Deleted: {deleted['title']}")
 
